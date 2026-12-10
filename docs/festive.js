@@ -168,7 +168,7 @@
 
     /* one continuous thread: enters left, loops into a bow at centre, leaves right */
     var THREAD = 'M-20 120 C 180 60, 330 190, 520 128 S 640 40, 700 100 C 640 40, 560 20, 585 85 C 605 140, 690 120, 700 100 C 710 120, 795 140, 815 85 C 840 20, 760 40, 700 100 C 760 40, 820 120, 880 128 S 1200 60, 1420 120';
-    var TAILS = 'M700 100 C 690 150, 660 190, 640 232 M700 100 C 712 150, 742 186, 770 226';
+    var TAILS = 'M700 100 C 692 132, 672 160, 656 186 M700 100 C 710 132, 730 158, 748 182';
 
     var css = [
       '.st{position:relative;min-height:max(620px,100svh);overflow:hidden;color:#fff;font-family:' + SANS + ';',
@@ -180,9 +180,9 @@
       '.thr .a{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 3.2s cubic-bezier(.45,.05,.25,1) .3s forwards}',
       '.thr .b{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1s ease-out 3.3s forwards}',
       '@keyframes draw{to{stroke-dashoffset:0}}',
-      '.wrap{position:relative;z-index:4;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:300px 32px 150px}',
+      '.wrap{position:relative;z-index:4;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:318px 32px 110px}',
       '.eb{font:700 12px/1 ' + SANS + ';letter-spacing:.34em;text-transform:uppercase;color:#ff676c}',
-      '.h{margin:18px 0 0;font:italic 400 clamp(64px,9.6vw,168px)/.98 ' + SERIF + ';letter-spacing:-.02em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.35);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) .2s both}',
+      '.h{margin:18px 0 0;font:italic 400 clamp(60px,8.4vw,148px)/.98 ' + SERIF + ';letter-spacing:-.02em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.35);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) .2s both}',
       '.h em{font-style:normal;color:#ffd2d3}',
       '@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}',
       '.p{max-width:620px;margin:26px 0 0;font:400 clamp(17px,1.5vw,21px)/1.6 ' + SERIF + ';color:rgba(255,255,255,.86);animation:rise 1.4s .6s both}',
@@ -197,13 +197,14 @@
       '.yr text{font:italic 400 200px ' + SERIF + ';fill:rgba(255,255,255,0);stroke:#e51b23;stroke-width:2.4;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.4s ease-in-out .4s forwards,fillin 1.6s 3.4s forwards}',
       '@keyframes fillin{to{fill:#e51b23}}',
       '[data-ny] .yr{display:block}',
-      '.cue{position:absolute;z-index:5;left:50%;bottom:56px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;color:#fff;font:700 12px/1 ' + SANS + ';letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}',
-      '.cue span{display:block;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center}',
-      '.cue:hover span{background:#e51b23;border-color:#e51b23}.cue:focus-visible{outline:2px solid #ff676c;outline-offset:6px}',
-      '.cue svg{width:14px;height:14px;animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}',
+      '.acts{display:flex;align-items:center;gap:30px;margin-top:34px;animation:rise 1.4s 1.1s both}',
+      '.go{display:inline-flex;align-items:center;justify-content:space-between;gap:55px;padding:18px 19px;background:#fff;color:#0c2548;text-decoration:none;font:900 12px/1 ' + SANS + ';text-transform:uppercase;letter-spacing:.08em;transition:background .15s,color .15s}',
+      '.go b{font-size:20px;font-weight:400}.go:hover{background:#e51b23;color:#fff}',
+      '.rt{color:#fff;text-decoration:none;font:700 12px/1 ' + SANS + ';letter-spacing:.18em;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #e51b23}.rt:hover{color:#ff676c}',
+      '.go:focus-visible,.rt:focus-visible{outline:2px solid #ff676c;outline-offset:4px}',
       '@media (max-width:760px){.st:before{inset:10px}.st:after{inset:16px}.thr{top:118px;left:-40%;width:180%}',
-      ' .wrap{padding:250px 26px 130px}.h{font-size:clamp(52px,15vw,76px)}.p{font-size:17px}.cd{gap:16px}.cd b{font-size:38px}.cue{bottom:40px}}',
-      '@media (prefers-reduced-motion:reduce){.thr .a,.thr .b{animation:none;stroke-dashoffset:0}.h,.p,.sig{animation:none}.yr text{animation:none;stroke-dashoffset:0;fill:#e51b23}.cue svg{animation:none}}'
+      ' .eb{letter-spacing:.26em}.st{min-height:0}.wrap{padding:236px 26px 64px}.h{font-size:clamp(52px,15vw,76px)}.p{font-size:17px}.cd{gap:16px}.cd b{font-size:38px}.acts{flex-direction:column;gap:22px;width:100%;max-width:320px}.go{width:100%;gap:20px}}',
+      '@media (prefers-reduced-motion:reduce){.thr .a,.thr .b{animation:none;stroke-dashoffset:0}.h,.p,.sig,.acts{animation:none}.yr text{animation:none;stroke-dashoffset:0;fill:#e51b23}}'
     ].join('');
 
     function place(h) {
@@ -215,11 +216,10 @@
       stage = K.mk('div', 'st');
       stage.innerHTML = '' +
         '<svg class="thr" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="a" d="' + THREAD + '"/><path class="b" d="' + TAILS + '"/></svg>' +
-        '<div class="wrap"><div class="eb"></div><h2 class="h"></h2><svg class="yr" viewBox="0 0 560 190" aria-hidden="true"><text x="280" y="165" text-anchor="middle"></text></svg><p class="p"></p><div class="cd" hidden></div><div class="hrs"></div><div class="sig">Pacific <span>Connect</span></div></div>' +
-        '<button class="cue" type="button">Continue to site<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span></button>';
+        '<div class="wrap"><div class="eb"></div><h2 class="h"></h2><svg class="yr" viewBox="0 0 560 190" aria-hidden="true"><text x="280" y="165" text-anchor="middle"></text></svg><p class="p"></p><div class="cd" hidden></div><div class="hrs"></div><div class="sig">Pacific <span>Connect</span></div>' +
+        '<div class="acts"><a class="go" href="contact.php?subject=Request%20for%20a%20confidential%20assessment"><span>Begin with an email</span><b aria-hidden="true">&gt;</b></a><a class="rt" href="#services">Explore the routes</a></div></div>';
       r.appendChild(stage);
       ['eb', 'h', 'p', 'cd', 'yr'].forEach(function (k) { els[k] = stage.querySelector('.' + k); });
-      stage.querySelector('.cue').onclick = K.next;
       snow = K.layer(stage, 1); runSnow();
     }
 
@@ -227,10 +227,10 @@
       var key = p.id + p.year; if (key === built) return; built = key;
       var y = String(p.year), ny = p.id === 'newyear';
       var C = {
-        festive: ['Season’s greetings', 'Season’s<br>greetings,', 'With thanks for the trust you placed in us this year. Wishing you a calm, unhurried festive season.'],
-        christmas: ['Happy holidays', 'Happy<br>holidays,', 'With thanks for the trust you placed in us this year. Wishing you and yours a peaceful holiday season.'],
+        festive: ['The festive season', 'Season’s<br>greetings,', 'With thanks for the trust you placed in us this year. Wishing you a calm, unhurried festive season.'],
+        christmas: ['The holiday season', 'Happy<br>holidays,', 'With thanks for the trust you placed in us this year. Wishing you and yours a peaceful holiday season.'],
         countdown: ['Counting down to ' + y, 'Make room<br>for <em>' + y + '.</em>', 'A clearer next step is almost here. Thank you for this year.'],
-        newyear: ['Happy New Year', 'Happy New Year,', 'Wishing you a clear, considered ' + y + '. We look forward to the year ahead with you.']
+        newyear: ['A new year', 'Happy New Year,', 'Wishing you a clear, considered ' + y + '. We look forward to the year ahead with you.']
       }[p.id];
       els.eb.textContent = C[0]; els.h.innerHTML = C[1]; els.p.textContent = C[2];
       els.cd.hidden = p.id !== 'countdown';
