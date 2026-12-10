@@ -1,12 +1,20 @@
 DirectoryIndex index.php index.html
 Options -Indexes
 
+<FilesMatch "\.(?:md|bak|old|orig)$">
+  Require all denied
+</FilesMatch>
+
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType image/x-icon "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
+  ExpiresByType application/manifest+json "access plus 7 days"
 </IfModule>
