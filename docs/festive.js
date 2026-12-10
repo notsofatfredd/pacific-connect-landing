@@ -170,6 +170,8 @@
       '.p{max-width:620px;margin:26px 0 0;font:400 clamp(17px,1.5vw,21px)/1.6 ' + SERIF + ';color:rgba(255,255,255,.86);animation:rise 1.4s .6s both}',
       '.sig{margin-top:26px;font:900 15px/1 ' + SANS + ';letter-spacing:.22em;text-transform:uppercase;color:#fff;animation:rise 1.4s .9s both}',
       '.sig span{color:#e51b23}',
+      '.hrs{margin-top:22px;padding:12px 22px;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);font:400 15px/1.7 ' + SERIF + ';color:rgba(255,255,255,.9);animation:rise 1.4s .75s both}.hrs:empty{display:none}',
+      '.hrs i{display:block;margin-bottom:4px;font:700 10px/1 ' + SANS + ';font-style:normal;letter-spacing:.28em;text-transform:uppercase;color:#ff676c}',
       '.cd{display:flex;gap:28px;margin-top:30px}.cd[hidden]{display:none}.cd div{text-align:center}',
       '.cd b{display:block;font:italic 400 clamp(40px,4.4vw,68px)/1 ' + SERIF + ';color:#fff;font-variant-numeric:tabular-nums}',
       '.cd i{display:block;margin-top:8px;font:700 10px/1 ' + SANS + ';font-style:normal;letter-spacing:.28em;color:#ff676c}',
@@ -195,7 +197,7 @@
       stage = K.mk('div', 'st');
       stage.innerHTML = '' +
         '<svg class="thr" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="a" d="' + THREAD + '"/><path class="b" d="' + TAILS + '"/></svg>' +
-        '<div class="wrap"><div class="eb"></div><h2 class="h"></h2><svg class="yr" viewBox="0 0 560 190" aria-hidden="true"><text x="280" y="165" text-anchor="middle"></text></svg><p class="p"></p><div class="cd" hidden></div><div class="sig">Pacific <span>Connect</span></div></div>' +
+        '<div class="wrap"><div class="eb"></div><h2 class="h"></h2><svg class="yr" viewBox="0 0 560 190" aria-hidden="true"><text x="280" y="165" text-anchor="middle"></text></svg><p class="p"></p><div class="cd" hidden></div><div class="hrs"></div><div class="sig">Pacific <span>Connect</span></div></div>' +
         '<button class="cue" type="button">Continue to site<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span></button>';
       r.appendChild(stage);
       ['eb', 'h', 'p', 'cd', 'yr'].forEach(function (k) { els[k] = stage.querySelector('.' + k); });
@@ -214,6 +216,7 @@
       }[p.id];
       els.eb.textContent = C[0]; els.h.innerHTML = C[1]; els.p.textContent = C[2];
       els.cd.hidden = p.id !== 'countdown';
+      var hl = K.hoursList(); stage.querySelector('.hrs').innerHTML = hl.length && p.id !== 'newyear' ? '<i>Holiday hours</i>' + hl.map(function (x) { return (x.k ? K.esc(x.k) + ': ' : '') + K.esc(x.v); }).join('<br>') : '';
       if (p.id === 'countdown') els.cd.innerHTML = ['Days', 'Hours', 'Minutes', 'Seconds'].map(function (l) { return '<div><b>00</b><i>' + l.toUpperCase() + '</i></div>'; }).join('');
       if (ny) { stage.setAttribute('data-ny', ''); els.yr.querySelector('text').textContent = y; } else stage.removeAttribute('data-ny');
       tick(p);
